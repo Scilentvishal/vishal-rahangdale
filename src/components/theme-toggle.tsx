@@ -1,13 +1,13 @@
-﻿"use client";
+"use client";
 
-import { useEffect, useRef } from "react";
+import { useSyncExternalStore } from "react";
+
+const subscribe = () => () => {};
+const clientSnapshot = () => true;
+const serverSnapshot = () => false;
 
 export function ThemeToggle() {
-  const buttonRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (buttonRef.current) buttonRef.current.disabled = false;
-  }, []);
+  const isHydrated = useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
 
   function toggleTheme() {
     const root = document.documentElement;
@@ -24,7 +24,7 @@ export function ThemeToggle() {
   }
 
   return (
-    <button ref={buttonRef} disabled className="theme-toggle" type="button" onClick={toggleTheme}>
+    <button disabled={!isHydrated} className="theme-toggle" type="button" onClick={toggleTheme}>
       <span className="light-action">☾ <span>Dark mode</span></span>
       <span className="dark-action">☀ <span>Light mode</span></span>
     </button>

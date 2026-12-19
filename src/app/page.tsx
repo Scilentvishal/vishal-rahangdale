@@ -1,4 +1,4 @@
-﻿import { ThemeToggle } from "@/components/theme-toggle";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { experience, expertise, projects, skills } from "./profile";
 
 export default function Home() {
@@ -7,7 +7,7 @@ export default function Home() {
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
         <div className="shell flex min-h-16 items-center justify-between gap-4">
-          <a className="wordmark" href="#profile" aria-label="Vishal Rahangdale, profile">VR<span>.</span></a>
+          <a className="wordmark" href="#profile" aria-label="VR. – Vishal Rahangdale profile">VR<span>.</span></a>
           <nav aria-label="Portfolio" className="hidden items-center gap-7 sm:flex">
             <a href="#experience">Experience</a>
             <a href="#projects">Projects</a>
@@ -36,7 +36,7 @@ export default function Home() {
             <div className="art" aria-hidden="true">
               <div className="orbit orbit-outer" />
               <div className="orbit orbit-inner" />
-              <div className="monogram">VR<span>.</span></div>
+              <div className="monogram">VR</div>
             </div>
           </div>
         </section>
