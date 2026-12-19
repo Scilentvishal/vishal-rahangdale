@@ -1,4 +1,4 @@
-﻿export const skills = ["Next.js", "TypeScript", "Node.js"] as const;
+export const skills = ["Next.js", "TypeScript", "Node.js"] as const;
 
 export const expertise = [
   ["Frontend & mobile", "React, Next.js, TypeScript, JavaScript, Redux Toolkit, Tailwind CSS, React Native, HTML, CSS"],
@@ -13,7 +13,7 @@ export const experience = [
     company: "Cogitix Tech Solutions Pvt. Ltd.",
     role: "Full-Stack & AI Engineer",
     period: "Sep 2024 – Present",
-    description: "Build production B2B SaaS, including authentication, role-based access, dashboards, and search. Deliver LLM workflows for document analysis, candidate evaluation, and background verification, with Qdrant-backed retrieval. Build CRM and service-management APIs and React Native tooling for car-wash operations. Integrate Shopify, Razorpay, Firebase, and Redis, and maintain Vercel and Railway deployments.",
+    description: "Build production B2B SaaS, including authentication, role-based access, dashboards, and search. Deliver LLM workflows for document analysis, candidate evaluation, and background verification, and automated text interviews. Build RAG pipelines with document chunking, nomic-embed-text embeddings, and Qdrant retrieval. Build CRM and service-management APIs and React Native tooling for car-wash operations. Integrate Shopify, Razorpay, Firebase, webhooks, and Redis, and maintain Vercel and Railway deployments while troubleshooting live issues and validating APIs end to end.",
   },
   {
     company: "Code4Coder",
@@ -37,6 +37,7 @@ export const experience = [
 
 type Project = {
   name: string;
+  kind: string;
   stack: string;
   description: string;
   link?: string;
@@ -45,21 +46,25 @@ type Project = {
 export const projects: readonly Project[] = [
   {
     name: "Multi-Tenant Conversational AI & Workflow SaaS",
-    stack: "Next.js · TypeScript · MongoDB · React Flow · LangChain · Zod · BullMQ · Redis",
-    description: "Designed tenant isolation, role-based access, encrypted credentials, and Razorpay subscription gating. Built a visual workflow builder for WhatsApp Business flows, appointment booking, order dispatch, live-agent handoff, and protected webhooks. Developed a structured AI copilot with website ingestion and support for multiple vector databases.",
+    kind: "Workflow automation",
+    stack: "Next.js · TypeScript · MongoDB · React Flow · LangChain · Zod · OpenAI · BullMQ · Redis",
+    description: "Designed isolated MongoDB tenant schemas, JWT roles for owners, admins, and agents, AES-256-GCM credential encryption, and Razorpay subscription gating. Built a visual workflow builder for WhatsApp Business flows, appointment booking, order dispatch, live-agent handoff, and external webhook nodes with SSRF protection. Developed a structured AI copilot with website ingestion and bring-your-own vector storage adapters for Pinecone, Qdrant, Supabase (pgvector), Weaviate, and MongoDB.",
   },
   {
     name: "Sinecure",
+    kind: "AI recruitment",
     stack: "Next.js · Node.js · FastAPI · OpenAI · Gemini · Semantic search",
     description: "Built AI recruitment workflows for candidate discovery, job-requirement matching, structured scoring, and automated text interviews.",
   },
   {
     name: "FraudCheck.ai",
+    kind: "Background verification",
     stack: "RAG · LLM integrations · REST APIs · Auth & RBAC",
     description: "Implemented a retrieval-augmented assistant grounded in company knowledge bases and integrated it with background verification workflows and role-based access.",
   },
   {
     name: "Commatechs.in",
+    kind: "Digital marketplace",
     stack: "Full-stack · Auth · Razorpay",
     description: "Designed, built, and operate an independent multi-vendor digital marketplace serving approximately 4,000 monthly users, with seller listings, buyer transactions, authentication, and payments.",
     link: "https://commatechs.in/",

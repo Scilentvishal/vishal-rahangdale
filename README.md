@@ -1,4 +1,4 @@
-﻿# Vishal Rahangdale | Personal profile
+# Vishal Rahangdale | Personal profile
 
 A responsive personal profile and engineering portfolio built in OpenAI Codex for the AveFold Software Engineer assignment.
 
@@ -16,7 +16,7 @@ Open http://localhost:3000. The profile card shows my name, role, and three core
 ## Implementation
 
 - Next.js App Router renders résumé content from `src/app/profile.ts` into semantic HTML. TypeScript keeps the profile data separate from its presentation.
-- Tailwind handles layout utilities. CSS theme tokens and view-timeline animations provide visual depth and respect reduced-motion preferences.
+- Tailwind handles layout utilities. CSS theme tokens support both reading modes. A lazy-loaded Three.js canvas renders procedural ribbon sculptures with prefiltered studio reflections and maps normal scroll to camera travel. The editorial overlay and the atmospheric scene share theme tokens without making profile text dependent on the canvas. The 3D scene can be paused by turning it off and starts disabled when reduced motion is requested.
 - The client-side theme switch starts from the system preference and saves an explicit choice locally. Native project disclosures work with the keyboard and without JavaScript.
 
 ## Verify
